@@ -12,7 +12,7 @@ export class LessonAttempt {
     @JoinColumn({ name: 'student_id' })
     student: Student;
   
-    @ManyToOne(() => Lesson, lesson => lesson.attempts)
+    @ManyToOne(() => Lesson)
     @JoinColumn({ name: 'lesson_id' })
     lesson: Lesson;
   

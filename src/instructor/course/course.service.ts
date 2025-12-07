@@ -29,7 +29,10 @@ export class CourseService {
   }
 
   async findOne(id: number) {
-    const course = await this.CourseRepo.findOneBy({id});
+    const course = await this.CourseRepo.findOne({
+      where:{id},
+      relations:['chapters','chapters.learningItems']
+    });
     if(!course){
       throw new NotFoundException('Course not found');
     }

@@ -1,25 +1,42 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
 import { ChapterService } from './chapter.service';
 import { CreateChapterDto } from './dto/create-chapter.dto';
 import { UpdateChapterDto } from './dto/update-chapter.dto';
+import { PaginationDto } from '../course/dto/pagination.dto';
 
-@Controller('chapter')
+@Controller('instructor/course/:courseId/chapter')
 export class ChapterController {
   constructor(private readonly chapterService: ChapterService) {}
 
   @Post()
-  create(@Body() createChapterDto: CreateChapterDto) {
-    return this.chapterService.create(createChapterDto);
+  create(
+    @Body() createChapterDto: CreateChapterDto,
+    @Param('courseId', ParseIntPipe) courseId: number,
+  ) {
+    return this.chapterService.add(createChapterDto, courseId);
   }
 
   @Get()
-  findAll() {
-    return this.chapterService.findAll();
+  findAll(
+    @Query() paginationDto: PaginationDto,
+    @Param('courseId', ParseIntPipe) courseId: number,
+  ) {
+    return this.chapterService.findAll(courseId, paginationDto);
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.chapterService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.chapterService.findOne(id);
   }
 
   @Patch(':id')

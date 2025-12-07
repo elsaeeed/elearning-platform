@@ -13,7 +13,7 @@ export class QuizAttempt {
     @JoinColumn({ name: 'student_id' })
     student: Student;
   
-    @ManyToOne(() => Quiz, quiz => quiz.attempts)
+    @ManyToOne(() => Quiz)
     @JoinColumn({ name: 'quiz_id' })
     quiz: Quiz;
 

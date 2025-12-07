@@ -5,10 +5,6 @@ import { ConfigModule } from '@nestjs/config';
 import { StudentModule } from './student/student.module';
 import dbConfig from './config/db.config';
 import { InstructorModule } from './instructor/instructor.module';
-import { LessonModule } from './lesson/lesson.module';
-import { ChapterModule } from './quiz/chapter/chapter.module';
-import { ChapterModule } from './chapter/chapter.module';
-import { QuizModule } from './quiz/quiz.module';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -22,9 +18,6 @@ import { QuizModule } from './quiz/quiz.module';
     AuthModule,
     StudentModule,
     InstructorModule,
-    LessonModule,
-    ChapterModule,
-    QuizModule
   ],
   controllers: [],
   providers: [],

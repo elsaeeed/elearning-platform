@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { Course } from '../entities/course/course.entity';
-import { Chapter } from '../entities/lesson/chapter.entity';
+import { Chapter } from '../entities/course/chapter.entity';
 import { Instructor } from '../entities/user/instructor.entity';
 import { Student } from '../entities/user/student.entity';
 import { Lesson } from '../entities/lesson/lesson.entity';
@@ -8,6 +8,10 @@ import { DataSource } from 'typeorm';
 import { Seeder, SeederFactoryManager } from 'typeorm-extension';
 import './chapter.factory';
 import './lesson.factory';
+import './learningItem.factory'
+import { LearningItem } from '../entities/lesson/learningItem.entity';
+import { CourseItemType } from '../common/Enum';
+import { Quiz } from '../entities/quiz/quiz.entity';
 
 export class MainSeeder implements Seeder {
   async run(
@@ -16,18 +20,15 @@ export class MainSeeder implements Seeder {
   ): Promise<any> {
     console.log('start seeding ...');
 
-    const instructorFactory = factoryManager.get(Instructor);
     console.log('seeding instructors ...');
-
+    const instructorFactory = factoryManager.get(Instructor);
     const instructors = await instructorFactory.saveMany(10);
 
     console.log('seeding students ...');
-
     const studentFactory = factoryManager.get(Student);
     const students = await studentFactory.saveMany(50);
 
     console.log('seeding courses ...');
-
     const courseFactory = factoryManager.get(Course);
     const courses = await Promise.all(
       Array(50)
@@ -47,15 +48,18 @@ export class MainSeeder implements Seeder {
     console.log('seeding chapters ...');
     const chapterFactory = factoryManager.get(Chapter);
     const chapters: Chapter[] = [];
+    
+    console.log('seeding learningItems ...');
+    const learningItemFactory = factoryManager.get(LearningItem);
+    const learningItems : LearningItem[] = []
     console.log('seeding lessons ...');
     const lessonFactory = factoryManager.get(Lesson);
-    const lessons : Lesson[] = []
+    console.log('seeding Quizes ...');
+    const QuizFactory = factoryManager.get(Quiz);
 
     for (const course of courses) {
       // 2) random number 2–5
-      const chapterCount = faker.number.int({ min: 2, max: 5 });
-      let courseOrder = 1;
-
+      const chapterCount = faker.number.int({ min: 1, max: 3 });
       
       for (let i = 1; i <= chapterCount; i++) {
         const chapter = await chapterFactory.make({
@@ -65,24 +69,35 @@ export class MainSeeder implements Seeder {
 
         chapters.push(chapter);
 
-      const lessonCount = faker.number.int({ min: 3, max: 7 });
-      for (let i = 1; i <= lessonCount; i++,courseOrder++) {
-        const lesson = await lessonFactory.make({
-          chapter: chapter,
-          number: i, 
-          courseOrder
-        });
+      const learningItemCount = faker.number.int({ min: 2, max: 4 });
 
-        lessons.push(lesson);
-    }
+      let chapterOrder = 1
+      for ( chapterOrder ; chapterOrder <= learningItemCount; chapterOrder++) {
+        const learningItem = await learningItemFactory.make({
+          chapter: chapter,
+          type: CourseItemType.LESSON,
+          lesson: await lessonFactory.save(),
+          chapterOrder
+
+        });
+        learningItems.push(learningItem);
+      }
+
+      const learningItem = await learningItemFactory.make({
+          chapter: chapter,
+          type: CourseItemType.QUIZ,
+          quiz: await QuizFactory.save(),
+          chapterOrder
+        });
+        learningItems.push(learningItem);
       }
     }
 
     const chapterRepo = dataSource.getRepository(Chapter)
     await chapterRepo.save(chapters);
     
-    const lessonRepo = dataSource.getRepository(Lesson)
-    await lessonRepo.save(lessons);
+    const learningItemRepo = dataSource.getRepository(LearningItem)
+    await learningItemRepo.save(learningItems);
     
 
 

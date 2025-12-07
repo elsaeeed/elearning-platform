@@ -5,11 +5,14 @@ import { instructorFactory } from "./instructor.factory";
 import { courseFactory } from "./course.factory";
 import { studentFactory } from "./student.factory";
 import { MainSeeder } from "./main.seeder";
+import { lessonFactory } from "./lesson.factory";
+import { learningItemFactory } from "./learningItem.factory";
+import { quizFactory } from "./quiz.factory";
 
 
 const options : DataSourceOptions & SeederOptions & {type:string} = {
     ...dbConfig(),
-    factories: [instructorFactory,courseFactory,studentFactory],
+    factories: [instructorFactory,courseFactory,studentFactory,lessonFactory,learningItemFactory,quizFactory],
     seeds: [MainSeeder]
 }
 

@@ -1,8 +1,9 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, Unique } from "typeorm";
-import { Chapter } from "./chapter.entity";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, Unique } from "typeorm";
+import { Chapter } from "../course/chapter.entity";
 import { LessonAttempt } from "./lessonAttempt.entity";
+import { LearningItem } from "./learningItem.entity";
 
-@Unique(['chapter', 'number'])
+// @Unique(['chapter', 'number'])
 @Entity()
 export class Lesson {
   @PrimaryGeneratedColumn()
@@ -12,26 +13,15 @@ export class Lesson {
   name: string;
 
   @Column()
-  number: number;
-
-  @Column()
   vedeoUrl: string;
 
   @Column({ nullable: true })
   content: string;
-
-  @Column()
-  courseOrder: number;
-
+  
   @Column({ nullable: true })
   duration: number;
 
-  @OneToMany(()=>LessonAttempt , attempt => attempt.lesson)
-  attempts: LessonAttempt[];
-
-  @ManyToOne(()=> Chapter, chapter => chapter.lessons)
-  chapter: Chapter
-
-  
+  @OneToOne(() => LearningItem, CI => CI.lesson)
+  learningItem: LearningItem;
 
 }

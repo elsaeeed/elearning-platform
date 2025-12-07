@@ -1,5 +1,5 @@
 import { Faker } from "@faker-js/faker";
-import { Chapter } from "../entities/lesson/chapter.entity";
+import { Chapter } from "../entities/course/chapter.entity";
 import { setSeederFactory } from "typeorm-extension";
 
 
