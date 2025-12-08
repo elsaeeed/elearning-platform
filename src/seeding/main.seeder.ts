@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { Course } from '../entities/course/course.entity';
 import { Chapter } from '../entities/course/chapter.entity';
-import { Instructor } from '../entities/user/instructor.entity';
-import { Student } from '../entities/user/student.entity';
+import { InstructorProfile } from '../entities/user/instructorProfile.entity';
+import { StudentProfile } from '../entities/user/studentProfile.entity';
 import { Lesson } from '../entities/lesson/lesson.entity';
 import { DataSource } from 'typeorm';
 import { Seeder, SeederFactoryManager } from 'typeorm-extension';
@@ -21,12 +21,12 @@ export class MainSeeder implements Seeder {
     console.log('start seeding ...');
 
     console.log('seeding instructors ...');
-    const instructorFactory = factoryManager.get(Instructor);
+    const instructorFactory = factoryManager.get(InstructorProfile);
     const instructors = await instructorFactory.saveMany(10);
 
     console.log('seeding students ...');
-    const studentFactory = factoryManager.get(Student);
-    const students = await studentFactory.saveMany(50);
+    const studentFactory = factoryManager.get(StudentProfile);
+    const students = studentFactory.saveMany(50);
 
     console.log('seeding courses ...');
     const courseFactory = factoryManager.get(Course);

@@ -1,4 +1,4 @@
-import { EQUALS, Equals, equals, IsEmail, IsNotEmpty, IsString, IsStrongPassword, matches, MinLength } from "class-validator";
+import { EQUALS, Equals, equals, IsEmail, IsNotEmpty, IsOptional, IsString, IsStrongPassword, IsUrl, matches, MinLength } from "class-validator";
 
 export class signupDTO {
   @IsString()
@@ -7,13 +7,16 @@ export class signupDTO {
   name: string;
 
   @IsString()
-  @IsNotEmpty()
   @IsEmail()
   email: string;
 
   @IsString()
   @IsNotEmpty()
-  @IsStrongPassword()
   password: string;
+
+  @IsString()
+  @IsUrl()
+  @IsOptional()
+  profilePicture?: string
 
 }

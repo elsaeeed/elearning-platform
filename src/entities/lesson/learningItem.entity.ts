@@ -4,6 +4,7 @@ import { CourseItemType } from "../../common/Enum";
 import { Lesson } from "./lesson.entity";
 import { Quiz } from "../quiz/quiz.entity";
 import { Chapter } from "../course/chapter.entity";
+import { Expose } from "class-transformer";
 
 @Unique(["chapter", "chapterOrder"])
 @Entity()
@@ -29,5 +30,4 @@ export class LearningItem {
   @ManyToOne(()=>Chapter, chapter => chapter.learningItems)
   @JoinColumn({ name: 'chapter_id' })
   chapter: Chapter
-
 }

@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { Student } from "../user/student.entity";
+import { Student } from "../user/studentProfile.entity";
 import { Quiz } from "./quiz.entity";
 import { AnswerAttempt } from "./questionAttempt";
 

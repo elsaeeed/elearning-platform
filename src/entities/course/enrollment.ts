@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Course } from "./course.entity";
-import { Student } from "../user/student.entity";
+import { Student } from "../user/studentProfile.entity";
 
 
 @Entity()

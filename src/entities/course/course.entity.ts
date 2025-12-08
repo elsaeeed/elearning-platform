@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Chapter } from "./chapter.entity";
 import { Enrollment } from "./enrollment";
-import { Instructor } from "../user/instructor.entity";
+import { InstructorProfile } from "../user/instructorProfile.entity";
 
 @Entity()
 export class Course {
@@ -24,8 +24,8 @@ export class Course {
   @Column({default:false})
   isAccessLimited: boolean
 
-  @ManyToOne(()=> Instructor, instructor => instructor.courses)
-  instructor :Instructor
+  @ManyToOne(()=> InstructorProfile, instructor => instructor.courses)
+  instructor :InstructorProfile
 
   @OneToMany(()=> Chapter, chapter => chapter.course,{cascade:true,nullable:true})
   @JoinColumn({ name: 'chapters' })
